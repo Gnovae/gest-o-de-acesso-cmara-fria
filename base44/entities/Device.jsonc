@@ -1,0 +1,105 @@
+{
+  "name": "Device",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do equipamento"
+    },
+    "sn": {
+      "type": "string",
+      "description": "N\u00famero de s\u00e9rie EVO"
+    },
+    "store": {
+      "type": "string",
+      "description": "Loja/unidade"
+    },
+    "door": {
+      "type": "string",
+      "description": "Porta/local de acesso"
+    },
+    "note": {
+      "type": "string",
+      "description": "Observa\u00e7\u00e3o"
+    },
+    "connected": {
+      "type": "boolean",
+      "description": "Informado pela bridge"
+    },
+    "last_contact": {
+      "type": "string",
+      "format": "date-time",
+      "description": "\u00daltimo contato recebido"
+    },
+    "model": {
+      "type": "string"
+    },
+    "firmware": {
+      "type": "string"
+    },
+    "last_action": {
+      "type": "string",
+      "description": "Resultado da \u00faltima a\u00e7\u00e3o"
+    },
+    "last_action_ok": {
+      "type": "boolean"
+    },
+    "last_action_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "name",
+    "sn"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

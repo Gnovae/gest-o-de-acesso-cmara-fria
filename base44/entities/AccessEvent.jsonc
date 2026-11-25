@@ -1,0 +1,78 @@
+{
+  "name": "AccessEvent",
+  "type": "object",
+  "properties": {
+    "device_id": {
+      "type": "string"
+    },
+    "device_sn": {
+      "type": "string"
+    },
+    "enrollid": {
+      "type": "number"
+    },
+    "person_id": {
+      "type": "string",
+      "description": "Vazio quando a pessoa n\u00e3o est\u00e1 cadastrada"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "store": {
+      "type": "string"
+    },
+    "door": {
+      "type": "string"
+    },
+    "event_code": {
+      "type": "number",
+      "description": "C\u00f3digo de evento enviado pelo EVO"
+    },
+    "verify_mode": {
+      "type": "number"
+    },
+    "event_image_uri": {
+      "type": "string",
+      "description": "Imagem do momento do evento, se enviada pelo EVO"
+    },
+    "dedup_key": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "device_sn",
+    "event_time"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

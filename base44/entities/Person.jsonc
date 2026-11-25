@@ -1,0 +1,86 @@
+{
+  "name": "Person",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome completo"
+    },
+    "enrollid": {
+      "type": "number",
+      "description": "Identificador num\u00e9rico no EVO"
+    },
+    "store": {
+      "type": "string",
+      "description": "Loja/unidade"
+    },
+    "device_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Equipamentos autorizados"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "photo_uri": {
+      "type": "string",
+      "description": "Foto facial privada"
+    }
+  },
+  "required": [
+    "name",
+    "enrollid"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
