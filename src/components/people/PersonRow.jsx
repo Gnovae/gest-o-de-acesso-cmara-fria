@@ -43,7 +43,7 @@ export default function PersonRow({ person, devices, syncs, isAdmin, onEdit }) {
 
   const toggleActive = async (v) => {
     await base44.entities.Person.update(person.id, { active: v });
-    await logAudit(base44, v ? "Pessoa ativada" : "Pessoa desativada", `${person.name} (ID ${person.enrollid})`);
+    await logAudit(base44, v ? "Pessoa ativada" : "Pessoa desativada", person.name);
     refresh();
     if (person.device_ids?.length) sync();
   };
@@ -51,7 +51,7 @@ export default function PersonRow({ person, devices, syncs, isAdmin, onEdit }) {
   const remove = async () => {
     await base44.entities.PersonSync.deleteMany({ person_id: person.id });
     await base44.entities.Person.delete(person.id);
-    await logAudit(base44, "Pessoa excluída", `${person.name} (ID ${person.enrollid})`);
+    await logAudit(base44, "Pessoa excluída", person.name);
     toast.success("Pessoa excluída");
     refresh();
   };
@@ -64,7 +64,7 @@ export default function PersonRow({ person, devices, syncs, isAdmin, onEdit }) {
         <PrivateImage uri={person.photo_uri} alt={person.name} className="h-14 w-14 rounded-full" />
         <div className="min-w-0">
           <p className="font-medium truncate">{person.name}</p>
-          <p className="text-sm text-muted-foreground truncate">ID {person.enrollid}{person.store ? ` · ${person.store}` : ""}</p>
+          <p className="text-sm text-muted-foreground truncate">{person.access_name || `ID ${person.enrollid}`}{person.store ? ` · ${person.store}` : ""}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {devs.length === 0 && <span className="text-xs text-muted-foreground">Sem equipamento</span>}
             {devs.map((d) => {

@@ -23,7 +23,7 @@ export default function PersonForm({ open, onOpenChange, person, devices }) {
 
   useEffect(() => {
     if (!open) return;
-    setF({ name: person?.name || "", enrollid: person?.enrollid ?? "", store: person?.store || "", device_ids: person?.device_ids || [], active: person?.active !== false });
+    setF({ name: person?.name || "", access_name: person?.access_name || "", store: person?.store || "", device_ids: person?.device_ids || [], active: person?.active !== false });
     setBlob(null);
     setPreview("");
   }, [open, person]);
@@ -42,22 +42,19 @@ export default function PersonForm({ open, onOpenChange, person, devices }) {
     if (!blob && !person?.photo_uri) return toast.error("Adicione a foto facial");
     setSaving(true);
     try {
-      let enrollid = f.enrollid === "" ? null : Number(f.enrollid);
-      if (enrollid === null) {
+      let enrollid = person?.enrollid;
+      if (!enrollid) {
         const last = await base44.entities.Person.list({ sort: "-enrollid", limit: 1 });
         enrollid = (last.items[0]?.enrollid || 0) + 1;
       }
-      if (!Number.isInteger(enrollid) || enrollid < 1) throw new Error("O identificador deve ser um número inteiro positivo");
-      const dup = await base44.entities.Person.filter({ enrollid }, { limit: 2 });
-      if (dup.items.some((p) => p.id !== person?.id)) throw new Error(`O identificador ${enrollid} já está em uso`);
       let photo_uri = person?.photo_uri;
       if (blob) {
         const up = await base44.integrations.Core.UploadPrivateFile({ file: new File([blob], "face.jpg", { type: "image/jpeg" }) });
         photo_uri = up.file_uri;
       }
-      const data = { name: f.name.trim(), enrollid, store: f.store.trim(), device_ids: f.device_ids, active: f.active, photo_uri };
+      const data = { name: f.name.trim(), access_name: f.access_name.trim(), enrollid, store: f.store.trim(), device_ids: f.device_ids, active: f.active, photo_uri };
       const saved = person ? await base44.entities.Person.update(person.id, data) : await base44.entities.Person.create(data);
-      await logAudit(base44, person ? "Pessoa alterada" : "Pessoa cadastrada", `${data.name} (ID ${enrollid})`);
+      await logAudit(base44, person ? "Pessoa alterada" : "Pessoa cadastrada", `${data.name}${data.access_name ? ` · ${data.access_name}` : ""}`);
       onOpenChange(false);
       toast.success("Pessoa salva");
       if (f.device_ids.length) {
@@ -84,8 +81,9 @@ export default function PersonForm({ open, onOpenChange, person, devices }) {
           <PhotoPicker previewUrl={preview} onPick={pick} />
           <div className="space-y-1.5"><Label>Nome completo</Label><Input value={f.name || ""} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
           <div className="space-y-1.5">
-            <Label>Identificador no EVO</Label>
-            <Input type="number" min="1" placeholder="Automático" value={f.enrollid ?? ""} onChange={(e) => setF({ ...f, enrollid: e.target.value })} />
+            <Label>Nome do Acesso</Label>
+            <Input list="access-names" placeholder="Nome da controladora" value={f.access_name || ""} onChange={(e) => setF({ ...f, access_name: e.target.value })} />
+            <datalist id="access-names">{devices.map((d) => <option key={d.id} value={d.name} />)}</datalist>
           </div>
           <div className="space-y-1.5">
             <Label>Loja/unidade</Label>
@@ -94,7 +92,7 @@ export default function PersonForm({ open, onOpenChange, person, devices }) {
           </div>
           <div className="space-y-2">
             <Label>Porta / equipamento autorizado</Label>
-            {available.length === 0 && <p className="text-xs text-muted-foreground">Cadastre um equipamento na aba Equipamentos EVO.</p>}
+            {available.length === 0 && <p className="text-xs text-muted-foreground">Cadastre uma controladora na aba Equipamento Facial.</p>}
             {available.map((d) => (
               <label key={d.id} className="flex items-center gap-2 rounded-lg border p-2.5 text-sm">
                 <Checkbox checked={f.device_ids?.includes(d.id)} onCheckedChange={() => toggle(d.id)} />

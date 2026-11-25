@@ -6,9 +6,13 @@
       "type": "string",
       "description": "Nome completo"
     },
+    "access_name": {
+      "type": "string",
+      "description": "Nome do acesso (nome da controladora no equipamento facial)"
+    },
     "enrollid": {
       "type": "number",
-      "description": "Identificador num\u00e9rico no EVO"
+      "description": "Identificador num\u00e9rico interno no EVO"
     },
     "store": {
       "type": "string",

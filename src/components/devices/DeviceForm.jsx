@@ -46,7 +46,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader><DialogTitle>{device ? "Editar equipamento" : "Novo equipamento"}</DialogTitle></DialogHeader>
         <form onSubmit={save} className="space-y-4">
-          <div className="space-y-1.5"><Label>Nome do equipamento</Label><Input placeholder="Câmara Fria - Loja Centro" value={f.name || ""} onChange={set("name")} /></div>
+          <div className="space-y-1.5"><Label>Nome da controladora</Label><Input placeholder="Câmara Fria - Loja Centro" value={f.name || ""} onChange={set("name")} /></div>
           <div className="space-y-1.5"><Label>Número de série EVO</Label><Input value={f.sn || ""} onChange={set("sn")} /></div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5"><Label>Loja/unidade</Label><Input value={f.store || ""} onChange={set("store")} /></div>

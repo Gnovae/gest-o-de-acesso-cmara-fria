@@ -10,7 +10,7 @@ import DeviceForm from "@/components/devices/DeviceForm";
 
 export const Route = createFileRoute("/_authed/equipamentos")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Equipamentos EVO · Acesso Câmara Fria" }] }),
+  head: () => ({ meta: [{ title: "Equipamento Facial · Acesso Câmara Fria" }] }),
   component: DevicesPage,
 });
 
@@ -29,7 +29,7 @@ function DevicesPage() {
       {devices.data?.length === 0 && (
         <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
           <Cpu className="h-8 w-8 mx-auto mb-3" />
-          <p>Nenhum equipamento. Cadastre o EVO da câmara fria com nome, número de série e porta.</p>
+          <p>Nenhuma controladora. Cadastre o equipamento facial com nome, número de série e porta.</p>
         </div>
       )}
       <div className="grid gap-3 md:grid-cols-2">

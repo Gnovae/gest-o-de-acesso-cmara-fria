@@ -1,7 +1,7 @@
 import { jsPDF } from "jspdf";
 import { fmtDateTime } from "@/lib/format";
 
-const HEAD = ["Data e hora", "Pessoa", "ID", "Loja/unidade", "Equipamento/porta", "Evento"];
+const HEAD = ["Data e hora", "Pessoa", "Nome do Acesso", "Loja/unidade", "Equipamento/porta", "Evento"];
 
 export function toRows(events, people, devices) {
   return events.map((e) => {
@@ -10,7 +10,7 @@ export function toRows(events, people, devices) {
     return [
       fmtDateTime(e.event_time),
       p ? p.name : "Pessoa não identificada no cadastro",
-      e.enrollid ?? "",
+      p?.access_name || (e.enrollid ?? ""),
       e.store || "",
       [d?.name || e.device_sn, e.door].filter(Boolean).join(" / "),
       e.event_code != null ? `Código ${e.event_code}` : "",

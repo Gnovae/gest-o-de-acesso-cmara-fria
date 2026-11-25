@@ -8,7 +8,7 @@ export default function EventRow({ event, person, device }) {
         <PrivateImage uri={person?.photo_uri} alt={person?.name} className="h-12 w-12 rounded-full" />
         <div className="min-w-0">
           <p className="font-medium truncate">{person ? person.name : "Pessoa não identificada no cadastro"}</p>
-          <p className="text-xs text-muted-foreground">ID {event.enrollid ?? "—"}</p>
+          <p className="text-xs text-muted-foreground">{person?.access_name || (event.enrollid != null ? `ID ${event.enrollid}` : "Sem identificação")}</p>
         </div>
       </div>
       <div className="flex-1 min-w-[180px] text-sm">
