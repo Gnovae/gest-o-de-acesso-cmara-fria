@@ -92,7 +92,7 @@ export default function PersonForm({ open, onOpenChange, person, devices }) {
           </div>
           <div className="space-y-2">
             <Label>Porta / equipamento autorizado</Label>
-            {available.length === 0 && <p className="text-xs text-muted-foreground">Cadastre uma controladora na aba Equipamento Facial.</p>}
+            {available.length === 0 && <p className="text-xs text-muted-foreground">Cadastre uma controladora na aba Cadastro de Terminal.</p>}
             {available.map((d) => (
               <label key={d.id} className="flex items-center gap-2 rounded-lg border p-2.5 text-sm">
                 <Checkbox checked={f.device_ids?.includes(d.id)} onCheckedChange={() => toggle(d.id)} />

@@ -6,7 +6,7 @@ import IntegrationBanner from "@/components/IntegrationBanner";
 
 const tabs = [
   { to: "/pessoas", label: "Pessoas", icon: Users },
-  { to: "/equipamentos", label: "Equipamento Facial", icon: Cpu },
+  { to: "/equipamentos", label: "Cadastro de Terminal", icon: Cpu },
   { to: "/relatorios", label: "Relatórios de acesso", icon: FileText },
 ];
 

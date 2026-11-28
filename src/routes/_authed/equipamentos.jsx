@@ -25,12 +25,18 @@ function DevicesPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex-1 min-w-0">
           <h2 className="text-lg font-semibold">Cadastro de Terminal</h2>
           <p className="text-sm text-muted-foreground">Terminais faciais instalados nas câmaras frias.</p>
         </div>
-        <Button onClick={() => openForm(null)}><Plus className="h-4 w-4 mr-2" />Adicionar Novo Terminal</Button>
+        <Button
+          size="lg"
+          className="w-full sm:w-auto font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40"
+          onClick={() => openForm(null)}
+        >
+          <Plus className="h-5 w-5 mr-2" />Adicionar Novo Terminal
+        </Button>
       </div>
       {devices.data?.length === 0 && (
         <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
