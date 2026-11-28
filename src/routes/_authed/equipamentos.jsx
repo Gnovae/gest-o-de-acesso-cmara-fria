@@ -5,12 +5,13 @@ import { Cpu, Plus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
-import DeviceCard from "@/components/devices/DeviceCard";
+import TerminalTable from "@/components/devices/TerminalTable";
+import TerminalCard from "@/components/devices/TerminalCard";
 import DeviceForm from "@/components/devices/DeviceForm";
 
 export const Route = createFileRoute("/_authed/equipamentos")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Equipamento Facial · Acesso Câmara Fria" }] }),
+  head: () => ({ meta: [{ title: "Cadastro de Terminal · Acesso Câmara Fria" }] }),
   component: DevicesPage,
 });
 
@@ -20,21 +21,31 @@ function DevicesPage() {
   const [open, setOpen] = useState(false);
   const devices = useQuery({ queryKey: ["devices"], queryFn: async () => (await base44.entities.Device.list({ sort: "name", limit: 200 })).items });
   const openForm = (d) => { setEditing(d); setOpen(true); };
+  const isAdmin = user?.role === "admin";
 
   return (
     <section className="space-y-4">
-      <div className="flex justify-end">
-        <Button onClick={() => openForm(null)}><Plus className="h-4 w-4 mr-2" />Novo equipamento</Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex-1 min-w-0">
+          <h2 className="text-lg font-semibold">Cadastro de Terminal</h2>
+          <p className="text-sm text-muted-foreground">Terminais faciais instalados nas câmaras frias.</p>
+        </div>
+        <Button onClick={() => openForm(null)}><Plus className="h-4 w-4 mr-2" />Adicionar Novo Terminal</Button>
       </div>
       {devices.data?.length === 0 && (
         <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
           <Cpu className="h-8 w-8 mx-auto mb-3" />
-          <p>Nenhuma controladora. Cadastre o equipamento facial com nome, número de série e porta.</p>
+          <p>Nenhum terminal cadastrado. Toque em Adicionar Novo Terminal e informe nome, IP e porta.</p>
         </div>
       )}
-      <div className="grid gap-3 md:grid-cols-2">
-        {devices.data?.map((d) => <DeviceCard key={d.id} device={d} isAdmin={user?.role === "admin"} onEdit={openForm} />)}
-      </div>
+      {devices.data?.length > 0 && (
+        <>
+          <TerminalTable devices={devices.data} isAdmin={isAdmin} onEdit={openForm} />
+          <div className="md:hidden grid gap-3">
+            {devices.data.map((d) => <TerminalCard key={d.id} device={d} isAdmin={isAdmin} onEdit={openForm} />)}
+          </div>
+        </>
+      )}
       <DeviceForm open={open} onOpenChange={setOpen} device={editing} />
     </section>
   );

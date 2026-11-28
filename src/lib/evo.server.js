@@ -21,6 +21,7 @@ async function call(path, method = "GET", body) {
 
 export const getDevice = (sn) => call(`/devices/${encodeURIComponent(sn)}`);
 export const sendCommand = (sn, command) => call(`/devices/${encodeURIComponent(sn)}/commands`, "POST", command);
+export const testConnection = (cfg) => call("/terminals/test", "POST", cfg);
 
 const REASONS = {
   1: "Imagem muito grande",

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
-import { bridgeConfigured, getDevice, sendCommand, reasonText, localStamp, toBase64 } from "@/lib/evo.server";
+import { bridgeConfigured, getDevice, sendCommand, testConnection, reasonText, localStamp, toBase64 } from "@/lib/evo.server";
 
 const NOT_CONFIGURED = "Integração não configurada";
 
@@ -28,6 +28,7 @@ async function syncOne(b44, person, device) {
     return { deviceId: device.id, status, message };
   };
   if (!bridgeConfigured()) return fail("pending", NOT_CONFIGURED);
+  if (!device.sn) return fail("error", "Terminal sem número de série");
   if (!person.photo_uri) return fail("error", "Cadastre uma foto facial");
   try {
     const record = await photoBase64(b44, person.photo_uri);
@@ -101,6 +102,30 @@ export const syncDeviceTime = createServerFn({ method: "POST" })
     await b44.entities.Device.update(device.id, { last_action: `Horário: ${message}`, last_action_ok: ok, last_action_at: new Date().toISOString() });
     await b44.entities.AuditLog.create({ action: "Sincronizar horário", detail: `${device.name}: ${message}` });
     return { ok, message };
+  });
+
+export const testTerminal = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .inputValidator(z.object({
+    deviceId: z.string().max(100).optional(),
+    ip: z.string().min(3).max(64),
+    port: z.number().int().min(1).max(65535),
+    username: z.string().max(100).optional(),
+    password: z.string().max(200).optional(),
+  }))
+  .handler(async ({ data, context }) => {
+    if (!bridgeConfigured()) return { ok: false, message: NOT_CONFIGURED };
+    let password = data.password || "";
+    if (!password && data.deviceId) {
+      const device = await context.getBase44().entities.Device.get(data.deviceId).catch(() => null);
+      password = device?.password || "";
+    }
+    try {
+      const r = await testConnection({ ip: data.ip, port: data.port, username: data.username || "", password });
+      return { ok: r.result === true, message: r.message || (r.result === true ? "Conexão estabelecida com o terminal" : "Não foi possível conectar ao terminal") };
+    } catch (e) {
+      return { ok: false, message: e.message || "Falha na comunicação com a bridge" };
+    }
   });
 
 export const refreshDeviceStatus = createServerFn({ method: "POST" })

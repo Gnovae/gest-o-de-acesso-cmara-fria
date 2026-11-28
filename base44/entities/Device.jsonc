@@ -4,7 +4,27 @@
   "properties": {
     "name": {
       "type": "string",
-      "description": "Nome do equipamento"
+      "description": "Nome do terminal"
+    },
+    "ip": {
+      "type": "string",
+      "description": "Endere\u00e7o IP do terminal"
+    },
+    "port": {
+      "type": "number",
+      "description": "Porta de comunica\u00e7\u00e3o TCP"
+    },
+    "username": {
+      "type": "string",
+      "description": "Usu\u00e1rio de acesso ao terminal"
+    },
+    "password": {
+      "type": "string",
+      "description": "Senha de acesso ao terminal"
+    },
+    "model": {
+      "type": "string",
+      "description": "Tipo de terminal"
     },
     "sn": {
       "type": "string",
@@ -16,7 +36,7 @@
     },
     "door": {
       "type": "string",
-      "description": "Porta/local de acesso"
+      "description": "Localiza\u00e7\u00e3o do terminal"
     },
     "note": {
       "type": "string",
@@ -30,9 +50,6 @@
       "type": "string",
       "format": "date-time",
       "description": "\u00daltimo contato recebido"
-    },
-    "model": {
-      "type": "string"
     },
     "firmware": {
       "type": "string"
@@ -50,8 +67,7 @@
     }
   },
   "required": [
-    "name",
-    "sn"
+    "name"
   ],
   "rls": {
     "read": {
