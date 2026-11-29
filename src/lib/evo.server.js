@@ -1,12 +1,17 @@
 import { secrets } from "base44:runtime";
 
+const DEFAULT_BRIDGE_URL = "https://nobritech-nobriportal-backend.33gn6t.easypanel.host";
+
+export function bridgeUrl() {
+  return (secrets.get("BRIDGE_URL") || DEFAULT_BRIDGE_URL).replace(/\/$/, "");
+}
+
 export function bridgeConfigured() {
-  return Boolean(secrets.get("BRIDGE_URL") && secrets.get("BRIDGE_API_KEY"));
+  return Boolean(secrets.get("BRIDGE_API_KEY"));
 }
 
 async function call(path, method = "GET", body) {
-  const base = secrets.get("BRIDGE_URL").replace(/\/$/, "");
-  const res = await fetch(base + path, {
+  const res = await fetch(bridgeUrl() + path, {
     method,
     headers: { Authorization: `Bearer ${secrets.get("BRIDGE_API_KEY")}`, "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
