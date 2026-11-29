@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { testTerminal } from "@/lib/access-fns";
 import { logAudit } from "@/lib/format";
 
-const EMPTY = { name: "", ip: "", port: "80", username: "", password: "", model: "", store: "", door: "", sn: "", note: "" };
+const EMPTY = { name: "", ip: "", port: "7792", username: "", password: "", store: "", door: "", sn: "", note: "" };
 
 export default function DeviceForm({ open, onOpenChange, device }) {
   const qc = useQueryClient();
@@ -24,8 +24,8 @@ export default function DeviceForm({ open, onOpenChange, device }) {
     if (!open) return;
     setTest(null);
     setF(device ? {
-      name: device.name || "", ip: device.ip || "", port: String(device.port ?? 80),
-      username: device.username || "", password: "", model: device.model || "",
+      name: device.name || "", ip: device.ip || "", port: String(device.port ?? 7792),
+      username: device.username || "", password: "",
       store: device.store || "", door: device.door || "", sn: device.sn || "", note: device.note || "",
     } : EMPTY);
   }, [open, device]);
@@ -35,7 +35,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
   const payload = () => ({
     name: f.name.trim(), ip: f.ip.trim(), port: Number(f.port),
     username: f.username.trim(), password: f.password || device?.password || "",
-    model: f.model.trim(), store: f.store.trim(), door: f.door.trim(), sn: f.sn.trim(), note: f.note.trim(),
+    store: f.store.trim(), door: f.door.trim(), sn: f.sn.trim(), note: f.note.trim(),
   });
 
   const validate = (d) => {
@@ -111,15 +111,9 @@ export default function DeviceForm({ open, onOpenChange, device }) {
               <Input type="password" placeholder={device?.password ? "Mantida" : "Opcional"} value={f.password} onChange={set("password")} />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label>Localização</Label>
-              <Input placeholder="Câmara fria 1" value={f.door} onChange={set("door")} />
-            </div>
-            <div className="space-y-1.5">
-              <Label>Tipo de Terminal</Label>
-              <Input placeholder="Terminal Facial EVO-F100" value={f.model} onChange={set("model")} />
-            </div>
+          <div className="space-y-1.5">
+            <Label>Localização</Label>
+            <Input placeholder="Câmara fria 1" value={f.door} onChange={set("door")} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -129,6 +123,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
             <div className="space-y-1.5">
               <Label>Número de série</Label>
               <Input value={f.sn} onChange={set("sn")} />
+              <p className="text-xs text-muted-foreground">Igual ao Num. Serie na Home do gerenciador web do aparelho.</p>
             </div>
           </div>
           <div className="space-y-1.5">

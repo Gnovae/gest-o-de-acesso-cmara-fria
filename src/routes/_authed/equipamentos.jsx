@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import TerminalTable from "@/components/devices/TerminalTable";
 import TerminalCard from "@/components/devices/TerminalCard";
 import DeviceForm from "@/components/devices/DeviceForm";
+import ConnectionGuide from "@/components/devices/ConnectionGuide";
 
 export const Route = createFileRoute("/_authed/equipamentos")({
   ssr: false,
@@ -38,6 +39,7 @@ function DevicesPage() {
           <Plus className="h-5 w-5 mr-2" />Adicionar Novo Terminal
         </Button>
       </div>
+      <ConnectionGuide />
       {devices.data?.length === 0 && (
         <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
           <Cpu className="h-8 w-8 mx-auto mb-3" />

@@ -10,7 +10,6 @@ export default function TerminalTable({ devices, isAdmin, onEdit }) {
             <th className="p-3 font-medium">Nome do Terminal</th>
             <th className="p-3 font-medium">Endereço IP</th>
             <th className="p-3 font-medium">Status</th>
-            <th className="p-3 font-medium">Tipo</th>
             <th className="p-3 font-medium">Localização</th>
             <th className="p-3 font-medium text-right">Ações</th>
           </tr>
@@ -26,7 +25,6 @@ export default function TerminalTable({ devices, isAdmin, onEdit }) {
               </td>
               <td className="p-3 font-mono text-xs text-muted-foreground">{d.ip ? `${d.ip}:${d.port ?? ""}` : "—"}</td>
               <td className="p-3"><StatusBadge device={d} /></td>
-              <td className="p-3 text-muted-foreground">{d.model || "—"}</td>
               <td className="p-3 text-muted-foreground">{[d.store, d.door].filter(Boolean).join(" · ") || "—"}</td>
               <td className="p-2">
                 <div className="flex justify-end"><TerminalActions device={d} isAdmin={isAdmin} onEdit={onEdit} /></div>

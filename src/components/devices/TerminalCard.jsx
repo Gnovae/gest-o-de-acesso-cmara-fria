@@ -13,7 +13,6 @@ export default function TerminalCard({ device, isAdmin, onEdit }) {
         <StatusBadge device={device} />
       </div>
       <div className="space-y-1 text-xs text-muted-foreground">
-        <p>Tipo: {device.model || "—"}</p>
         <p>Localização: {[device.store, device.door].filter(Boolean).join(" · ") || "—"}</p>
         {device.last_contact && <p>Último contato: {fmtDateTime(device.last_contact)}</p>}
       </div>
