@@ -66,7 +66,7 @@ export default function ConnectionGuide() {
           <Image
             src={SERVER_IMAGE}
             alt="Seção Rede ⇒ Servidor no gerenciador web do terminal"
-            className="w-full max-w-md rounded-lg border"
+            className="w-full rounded-lg border"
           />
           <figcaption className="text-xs text-muted-foreground">Exemplo da seção Rede ⇒ Servidor no gerenciador web do aparelho.</figcaption>
         </figure>
