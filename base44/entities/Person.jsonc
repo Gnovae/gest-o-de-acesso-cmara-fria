@@ -6,9 +6,9 @@
       "type": "string",
       "description": "Nome completo"
     },
-    "access_name": {
+    "cpf": {
       "type": "string",
-      "description": "Nome do acesso (nome da controladora no equipamento facial)"
+      "description": "CPF da pessoa"
     },
     "enrollid": {
       "type": "number",
