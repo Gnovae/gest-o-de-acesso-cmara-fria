@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Check, ChevronDown, Copy, Server } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Image } from "@/components/ui/image";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import ServerSettingsPreview from "@/components/devices/ServerSettingsPreview";
 
 const HOST = "nobritech-nobriportal-backend.33gn6t.easypanel.host";
 const PORT = "7792";
-const SERVER_IMAGE = "https://base44.app/api/apps/6b07661667794ab8f6cb4631/files/mp/public/6b07661667794ab8f6cb4631/96e984338a71ff51056d9c55979de6d4_servidor-terminal.png";
 
 const STEPS = [
   <>No computador que está na mesma rede do aparelho, abra o navegador em <span className="font-mono text-foreground">http://IP-DO-APARELHO/</span> (ex.: http://192.168.1.222/) e entre com o usuário e a senha do painel (padrão: admin / admin).</>,
@@ -63,12 +62,10 @@ export default function ConnectionGuide() {
           ))}
         </ol>
         <figure className="space-y-2">
-          <Image
-            src={SERVER_IMAGE}
-            alt="Seção Rede ⇒ Servidor no gerenciador web do terminal"
-            className="w-full rounded-lg border"
-          />
-          <figcaption className="text-xs text-muted-foreground">Exemplo da seção Rede ⇒ Servidor no gerenciador web do aparelho.</figcaption>
+          <ServerSettingsPreview />
+          <figcaption className="text-xs text-muted-foreground">
+            Preencha a seção Rede ⇒ Servidor do gerenciador web do aparelho exatamente assim. Em destaque, o que você deve digitar.
+          </figcaption>
         </figure>
       </CollapsibleContent>
     </Collapsible>
