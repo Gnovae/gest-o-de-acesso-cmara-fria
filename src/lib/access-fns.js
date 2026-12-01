@@ -104,6 +104,32 @@ export const syncDeviceTime = createServerFn({ method: "POST" })
     return { ok, message };
   });
 
+export const clearDeviceAdmin = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .inputValidator(z.object({ deviceId: z.string().max(100) }))
+  .handler(async ({ data, context }) => {
+    const b44 = context.getBase44();
+    const device = await b44.entities.Device.get(data.deviceId);
+    let ok = false;
+    let message = NOT_CONFIGURED;
+    if (bridgeConfigured()) {
+      if (!device.sn) {
+        message = "Terminal sem número de série";
+      } else {
+        try {
+          const res = await sendCommand(device.sn, { cmd: "cleanadmin" });
+          ok = res.result === true;
+          message = ok ? "Administradores removidos do terminal" : reasonText(res.reason);
+        } catch (e) {
+          message = e.message || "Falha na comunicação com a bridge";
+        }
+      }
+    }
+    await b44.entities.Device.update(device.id, { last_action: `Admin: ${message}`, last_action_ok: ok, last_action_at: new Date().toISOString() });
+    await b44.entities.AuditLog.create({ action: "Apagar admin do terminal", detail: `${device.name}: ${message}` });
+    return { ok, message };
+  });
+
 export const testTerminal = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .inputValidator(z.object({

@@ -12,7 +12,7 @@ function TerminalRow({ device, checked, onToggle }) {
       <Checkbox checked={checked} onCheckedChange={onToggle} />
       <span className="flex-1 min-w-0">
         <span className="block truncate font-medium">{device.name}</span>
-        <span className="block truncate text-xs text-muted-foreground">{device.door || "Sem localização"}</span>
+        <span className="block truncate text-xs text-muted-foreground">{device.door || device.store || "—"}</span>
       </span>
       <span className={`flex items-center gap-1.5 text-xs ${online ? "text-emerald-400" : "text-muted-foreground"}`}>
         <span className={`h-1.5 w-1.5 rounded-full ${online ? "bg-emerald-400" : "bg-muted-foreground/50"}`} />

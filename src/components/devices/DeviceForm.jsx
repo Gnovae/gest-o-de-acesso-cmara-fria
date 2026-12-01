@@ -10,8 +10,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { testTerminal } from "@/lib/access-fns";
 import { logAudit } from "@/lib/format";
+import IpHelpDialog from "@/components/devices/IpHelpDialog";
+import TerminalRoutines from "@/components/devices/TerminalRoutines";
 
-const EMPTY = { name: "", ip: "", port: "7792", username: "", password: "", store: "", door: "", sn: "", note: "" };
+const EMPTY = { name: "", ip: "", port: "7792", username: "", password: "", store: "", sn: "", note: "" };
 
 export default function DeviceForm({ open, onOpenChange, device }) {
   const qc = useQueryClient();
@@ -26,7 +28,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
     setF(device ? {
       name: device.name || "", ip: device.ip || "", port: String(device.port ?? 7792),
       username: device.username || "", password: "",
-      store: device.store || "", door: device.door || "", sn: device.sn || "", note: device.note || "",
+      store: device.store || "", sn: device.sn || "", note: device.note || "",
     } : EMPTY);
   }, [open, device]);
 
@@ -35,7 +37,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
   const payload = () => ({
     name: f.name.trim(), ip: f.ip.trim(), port: Number(f.port),
     username: f.username.trim(), password: f.password || device?.password || "",
-    store: f.store.trim(), door: f.door.trim(), sn: f.sn.trim(), note: f.note.trim(),
+    store: f.store.trim(), sn: f.sn.trim(), note: f.note.trim(),
   });
 
   const validate = (d) => {
@@ -93,7 +95,10 @@ export default function DeviceForm({ open, onOpenChange, device }) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Endereço IP *</Label>
+              <div className="flex items-center gap-1.5">
+                <Label>Endereço IP do Terminal *</Label>
+                <IpHelpDialog />
+              </div>
               <Input placeholder="192.168.1.100" value={f.ip} onChange={set("ip")} />
             </div>
             <div className="space-y-1.5">
@@ -103,17 +108,13 @@ export default function DeviceForm({ open, onOpenChange, device }) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Usuário</Label>
+              <Label>Admin do Terminal</Label>
               <Input placeholder="Opcional" value={f.username} onChange={set("username")} />
             </div>
             <div className="space-y-1.5">
               <Label>Senha</Label>
               <Input type="password" placeholder={device?.password ? "Mantida" : "Opcional"} value={f.password} onChange={set("password")} />
             </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label>Localização</Label>
-            <Input placeholder="Câmara fria 1" value={f.door} onChange={set("door")} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -139,6 +140,7 @@ export default function DeviceForm({ open, onOpenChange, device }) {
             <Button type="button" variant="secondary" onClick={runTest} disabled={testing}>
               {testing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <PlugZap className="h-4 w-4 mr-2" />}Testar Conexão
             </Button>
+            <TerminalRoutines device={device} />
             <Button type="submit" disabled={saving}>Salvar</Button>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
           </div>
